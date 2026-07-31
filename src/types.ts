@@ -174,6 +174,15 @@ export interface WorkerPayment {
   createdAt: string;
 }
 
+export interface Note {
+  id: string;
+  subject: string;
+  date: string;
+  topic: string;
+  content: string;
+  createdAt: string;
+}
+
 export interface AppSettings {
   shopName: string;
   currencySymbol: string;
@@ -193,5 +202,6 @@ export interface AppState {
   suppliers: Supplier[];
   ledgers: SupplierLedgerMonth[];
   productionItems: ProductionItem[];
+  notes?: Note[];
   settings: AppSettings;
 }

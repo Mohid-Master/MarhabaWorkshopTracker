@@ -1,7 +1,7 @@
 import React from 'react';
 import { LayoutDashboard, Users, Receipt, Layers, Hammer, FileText } from 'lucide-react';
 
-export type TabType = 'dashboard' | 'attendance' | 'expenses' | 'ledger' | 'production' | 'reports';
+export type TabType = 'dashboard' | 'attendance' | 'expenses' | 'ledger' | 'production' | 'reports' | 'notes';
 
 interface BottomNavProps {
   activeTab: TabType;
@@ -35,6 +35,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
       badgeColor: 'bg-indigo-600',
     },
     { id: 'reports' as TabType, label: 'Reports', icon: FileText },
+    { id: 'notes' as TabType, label: 'Notes', icon: FileText },
   ];
 
   return (

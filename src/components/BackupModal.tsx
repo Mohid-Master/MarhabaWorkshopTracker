@@ -107,7 +107,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({
           <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
             Current Local Device Storage Overview
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1 text-slate-900">
+          <div className="grid grid-cols-2 md:grid-cols-6 gap-2 pt-1 text-slate-900">
             <div>
               <span className="font-bold">{state.workers.length}</span> Workers
             </div>
@@ -122,6 +122,9 @@ export const BackupModal: React.FC<BackupModalProps> = ({
             </div>
             <div>
               <span className="font-bold">{state.productionItems.length}</span> Jobs
+            </div>
+            <div>
+              <span className="font-bold">{state.notes?.length || 0}</span> Notes
             </div>
           </div>
         </div>

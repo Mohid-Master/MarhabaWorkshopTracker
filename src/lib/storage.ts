@@ -10,6 +10,7 @@ import {
   SupplierLedgerMonth,
   ProductionItem,
   AppSettings,
+  Note,
 } from '../types';
 
 const STORAGE_KEY = 'marhaba_workshop_data_v1';
@@ -350,7 +351,8 @@ export const INITIAL_SAMPLE_STATE: AppState = {
         }
       }
     }
-  ]
+  ],
+  notes: []
 };
 
 export function loadAppState(): AppState {
@@ -372,6 +374,7 @@ export function loadAppState(): AppState {
       workshopExpenses: parsed.workshopExpenses || INITIAL_SAMPLE_STATE.workshopExpenses || [],
       pettyCashDeposits: parsed.pettyCashDeposits || INITIAL_SAMPLE_STATE.pettyCashDeposits || [],
       workerPayments: parsed.workerPayments || INITIAL_SAMPLE_STATE.workerPayments || [],
+      notes: parsed.notes || [],
       settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
     };
   } catch (err) {
@@ -596,6 +599,7 @@ export function parseAndValidateBackupJSON(jsonStr: string): AppState {
   const pettyCashDeposits = Array.isArray(parsed.pettyCashDeposits) ? parsed.pettyCashDeposits : [];
   const ledgers = Array.isArray(parsed.ledgers) ? parsed.ledgers : [];
   const productionItems = Array.isArray(parsed.productionItems) ? parsed.productionItems : [];
+  const notes = Array.isArray(parsed.notes) ? parsed.notes : [];
 
   // If no recognizable array is found, alert user with descriptive error
   const hasRecognizableData =
@@ -621,6 +625,7 @@ export function parseAndValidateBackupJSON(jsonStr: string): AppState {
     suppliers,
     ledgers,
     productionItems,
+    notes,
   };
 }
 

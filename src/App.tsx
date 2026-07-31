@@ -7,6 +7,7 @@ import { ExpensesView } from './components/ExpensesView';
 import { LedgerView } from './components/LedgerView';
 import { ProductionView } from './components/ProductionView';
 import { ReportGeneratorView } from './components/ReportGeneratorView';
+import { NotesView } from './components/NotesView';
 import { BackupModal } from './components/BackupModal';
 import { SettingsModal } from './components/SettingsModal';
 import {
@@ -22,6 +23,7 @@ import {
   ProductionItem,
   ProductionStage,
   AppSettings,
+  Note,
 } from './types';
 import {
   loadAppState,
@@ -478,6 +480,35 @@ export default function App() {
     saveAppState(INITIAL_SAMPLE_STATE);
   };
 
+  const handleSaveNote = (noteData: Partial<Note>) => {
+    setAppState((prev) => {
+      let updatedNotes = [...(prev.notes || [])];
+      if (noteData.id) {
+        updatedNotes = updatedNotes.map((n) =>
+          n.id === noteData.id ? ({ ...n, ...noteData } as Note) : n
+        );
+      } else {
+        const newNote: Note = {
+          id: 'note-' + Date.now(),
+          subject: noteData.subject || '',
+          date: noteData.date || new Date().toISOString().slice(0, 10),
+          topic: noteData.topic || '',
+          content: noteData.content || '',
+          createdAt: new Date().toISOString().slice(0, 10),
+        };
+        updatedNotes.push(newNote);
+      }
+      return { ...prev, notes: updatedNotes };
+    });
+  };
+
+  const handleDeleteNote = (noteId: string) => {
+    setAppState((prev) => ({
+      ...prev,
+      notes: (prev.notes || []).filter((n) => n.id !== noteId),
+    }));
+  };
+
   // Compute badges for bottom nav
   const currentMonthKey = new Date().toISOString().slice(0, 7);
   let debtAlertCount = 0;
@@ -570,6 +601,14 @@ export default function App() {
           <ReportGeneratorView
             state={appState}
             onImportState={handleRestoreState}
+          />
+        )}
+
+        {activeTab === 'notes' && (
+          <NotesView
+            state={appState}
+            onSaveNote={handleSaveNote}
+            onDeleteNote={handleDeleteNote}
           />
         )}
       </main>

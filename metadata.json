@@ -1,0 +1,6 @@
+{
+  "name": "Marhaba Workshop Operations",
+  "description": "Lightweight offline-first mobile app for tracking daily operations, worker attendance, material ledgers, and furniture production stages at Marhaba Workshop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
